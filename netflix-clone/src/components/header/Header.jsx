@@ -1,5 +1,6 @@
 import React from "react";
 import "./header.css";
+import "../../index.css";
 import logo from "../../assets/images/logo.png";
 import SearchIcon from "@mui/icons-material/Search";
 import NotificationsNoneIcon from "@mui/icons-material/NotificationsNone";
