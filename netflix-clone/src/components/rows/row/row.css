@@ -1,0 +1,82 @@
+/* Mobile first styles */
+.row {
+  margin-left: 10px;
+  color: #fff;
+}
+
+.row h1 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.row_posters {
+  display: flex;
+  overflow-x: auto;
+  padding: 0.5rem 0;
+  gap: 0.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: #e50914 #222;
+}
+
+.row_posters::-webkit-scrollbar {
+  height: 6px;
+  background: #222;
+}
+.row_posters::-webkit-scrollbar-thumb {
+  background: #e50914;
+  border-radius: 3px;
+}
+
+.row_poster {
+  max-height: 90px;
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.2s;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.row_posterLarge {
+  max-height: 160px;
+}
+
+.row_poster:hover {
+  transform: scale(1.08);
+  z-index: 2;
+}
+
+/* Tablet styles */
+@media (min-width: 600px) {
+  .row h1 {
+    font-size: 1.3rem;
+  }
+  .row_posters {
+    gap: 1rem;
+  }
+  .row_poster {
+    max-height: 120px;
+  }
+  .row_posterLarge {
+    max-height: 220px;
+  }
+}
+
+/* Desktop styles */
+@media (min-width: 900px) {
+  .row {
+    margin-left: 30px;
+  }
+  .row h1 {
+    font-size: 1.7rem;
+  }
+  .row_posters {
+    gap: 1.5rem;
+  }
+  .row_poster {
+    max-height: 150px;
+  }
+  .row_posterLarge {
+    max-height: 300px;
+  }
+}
