@@ -5,84 +5,104 @@
   justify-content: center;
   padding: 20px 0;
 }
+
 .footer_inner_container {
-  width: 60%;
+  width: 100%;
+  padding: 0 0.5rem;
 }
+
 .footer_icons {
-  width: 12%;
+  width: 40%;
   display: flex;
   justify-content: space-between;
-  margin-left: 10px;
+  margin-left: 0;
   color: #fff;
 }
+
 .footer_data {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: flex-start;
   flex-wrap: wrap;
 }
+
 .footer_data ul {
   list-style: none;
   display: flex;
   flex-direction: column;
   justify-content: space-around;
-  height: 12vh;
+  height: auto;
+  margin-bottom: 10px;
 }
+
 .footer_data ul li {
   cursor: pointer;
 }
+
 .service_code {
   display: flex;
   align-items: center;
   justify-content: center;
   border: #fff 1px solid;
-  width: 10%;
+  width: 40%;
   margin: 10px 0;
   cursor: pointer;
+  font-size: 10px;
 }
+
 .copy_write {
-  font-size: 12px;
+  font-size: 10px;
   margin-bottom: 10px;
 }
 
-/* Responsive styles */
-@media (max-width: 900px) {
+/* --------- TABLET (min-width: 600px) ---------- */
+@media (min-width: 600px) {
   .footer_inner_container {
     width: 90%;
+    padding: 0;
   }
+
   .footer_icons {
     width: 20%;
   }
-  .footer_data {
-    flex-direction: column;
-    align-items: flex-start;
-  }
+
   .service_code {
     width: 20%;
+    font-size: 11px;
+  }
+
+  .copy_write {
+    font-size: 11px;
   }
 }
 
-@media (max-width: 600px) {
+/* --------- DESKTOP (min-width: 900px) ---------- */
+@media (min-width: 900px) {
   .footer_inner_container {
-    width: 100%;
-    padding: 0 0.5rem;
+    width: 60%;
   }
+
   .footer_icons {
-    width: 40%;
-    margin-left: 0;
+    width: 12%;
+    margin-left: 10px;
   }
+
   .footer_data {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-direction: row;
+    justify-content: space-between;
   }
+
   .footer_data ul {
-    height: auto;
-    margin-bottom: 10px;
+    height: 12vh;
+    margin-bottom: 0;
   }
+
   .service_code {
-    width: 40%;
-    font-size: 10px;
+    width: 10%;
+    font-size: 12px;
   }
+
   .copy_write {
-    font-size: 10px;
+    font-size: 12px;
   }
 }
