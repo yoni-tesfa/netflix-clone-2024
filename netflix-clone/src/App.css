@@ -1,8 +1,8 @@
-/* .app-container {
+.app-container {
   max-width: 100vw; /* Full width on mobile */
   margin: 0 auto;
   padding: 0 0.2rem; /* Smallest padding by default */
-} */
+}
 
 .flex {
   display: flex;
