@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect, useRef } from "react";
 import "./header.css";
 import "../../index.css";
 import logo from "../../assets/images/logo.png";
@@ -8,15 +8,39 @@ import AccountBoxIcon from "@mui/icons-material/AccountBox";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
 
 function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef(null);
+
+  const toggleMenu = (e) => {
+    e.stopPropagation();
+    setMenuOpen((prev) => !prev);
+  };
+
+  // close when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (menuRef.current && !menuRef.current.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener("click", handleClickOutside);
+    return () => document.removeEventListener("click", handleClickOutside);
+  }, []);
+
   return (
     <div className="header_outer_container">
       <div className="header_container">
-        <div className="header_left">
-          <ul>
-            <li>
-              <img src={logo} alt="Netflix Logo" width="100%" />
-            </li>
-            <li>Netflix</li>
+        <div className="header_left" ref={menuRef}>
+          {/* Logo (always visible) */}
+          <img src={logo} alt="Netflix Logo" className="header_logo" />
+
+          {/* Dropdown toggle (only visible below 775px) */}
+          <button className="menu_toggle" onClick={toggleMenu}>
+            ☰
+          </button>
+
+          {/* Menu items */}
+          <ul className={`menu_list ${menuOpen ? "show" : ""}`}>
             <li>Home</li>
             <li>TvShows</li>
             <li>Movies</li>
@@ -25,6 +49,7 @@ function Header() {
             <li>Browse by languages</li>
           </ul>
         </div>
+
         <div className="header_right">
           <ul>
             <li>

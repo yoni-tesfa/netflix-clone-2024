@@ -1,4 +1,4 @@
-/* ------------------ GLOBAL FIX ------------------ */
+/* ---------- GLOBAL FIX ---------- */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -8,13 +8,13 @@
 html,
 body {
   width: 100%;
-  overflow-x: hidden; /* Prevent horizontal scroll */
+  overflow-x: hidden;
   background-color: #000;
   color: #fff;
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* ------------------ HEADER ------------------ */
+/* ---------- HEADER CONTAINER ---------- */
 .header_outer_container {
   position: sticky;
   top: 0;
@@ -26,101 +26,107 @@ body {
   align-items: center;
   transition: background-color 0.3s ease-in-out;
   padding: 0.5rem 1rem;
-  overflow: hidden; /* Extra safety */
 }
 
 .header_container {
   width: 100%;
-  max-width: 1200px; /* keeps it centered & contained */
+  max-width: 1200px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: nowrap;
 }
 
-/* Left Section (Logo + Menu) */
+/* ---------- LEFT SECTION ---------- */
 .header_left {
   display: flex;
   align-items: center;
-  flex-shrink: 1;
+  position: relative;
 }
 
-.header_left ul {
-  list-style: none;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap; /* allow wrapping on small screens */
-  gap: 0.8rem;
-  margin: 0;
-  padding: 0;
-}
-
-.header_left ul li {
-  color: #fff;
-  font-size: 0.8rem;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.header_left ul li img {
-  width: 80px;
+.header_logo {
+  width: 90px;
   height: auto;
   margin-right: 1rem;
 }
 
-/* Right Section (Icons) */
+/* Menu items (default inline) */
+.menu_list {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.menu_list li {
+  font-size: 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ---------- RIGHT SECTION ---------- */
 .header_right ul {
   list-style: none;
   display: flex;
   align-items: center;
   gap: 1rem;
-  margin: 0;
-  padding: 0;
 }
 
 .header_right ul li {
-  color: #fff;
   font-size: 1.2rem;
   cursor: pointer;
 }
 
-/* ------------------ TABLET ------------------ */
-@media (min-width: 600px) {
-  .header_left ul li {
-    font-size: 0.9rem;
+/* ---------- TOGGLE + DROPDOWN ---------- */
+.menu_toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* Small screens: hide menu, show toggle */
+@media (max-width: 775px) {
+  .menu_list {
+    display: none;
+    flex-direction: column;
+    background-color: rgba(20, 20, 20, 0.95);
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 180px;
+    padding: 0.8rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
   }
 
-  .header_left ul li img {
-    width: 90px;
+  .menu_list.show {
+    display: flex;
   }
 
-  .header_right ul li {
-    font-size: 1.3rem;
+  .menu_toggle {
+    display: block;
+  }
+
+  .menu_list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .menu_list li:last-child {
+    border-bottom: none;
   }
 }
 
-/* ------------------ DESKTOP ------------------ */
+/* ---------- DESKTOP IMPROVEMENTS ---------- */
 @media (min-width: 900px) {
-  .header_outer_container {
-    height: 10vh;
-    padding: 0 3rem;
-  }
-
-  .header_container {
-    width: 90%;
-    max-width: 1400px;
-  }
-
-  .header_left ul {
-    gap: 1.5rem;
-  }
-
-  .header_left ul li {
-    font-size: 1rem;
-  }
-
-  .header_left ul li img {
+  .header_logo {
     width: 100px;
+  }
+
+  .menu_list li {
+    font-size: 1rem;
   }
 
   .header_right ul li {
